@@ -23,7 +23,7 @@ The production Clerk keys only work on xcarter93.com. To sign in on localhost, u
 
 ## Edit
 
-- Copy, jobs and projects live in `src/content`.
+- Copy, jobs and projects live in `src/content`. `onetool` in `projects.ts` is the featured project.
 - Live data (GitHub, WakaTime, guest book) lives in `src/lib` and is cached for an hour.
 
 ## How the desktop works
@@ -31,6 +31,10 @@ The production Clerk keys only work on xcarter93.com. To sign in on localhost, u
 Each window is a parallel route (`src/app/@about`, `@work`, ...), so every page is server-rendered with its own URL. `src/components/desk.tsx` tracks which windows are open, minimised or snapped, and raises loaded ones without a server round trip.
 
 To add a window, create its slot, then add it to `src/components/apps.ts`, `src/components/app-icon.tsx`, `src/app/layout.tsx`, `useLoadedPages` in `desk.tsx`, and `pages` in `src/content/site.ts`.
+
+## Spam
+
+The contact form is protected by [Vercel BotID](https://vercel.com/docs/botid). It treats everyone as human in `pnpm dev`, and only runs on Vercel, so sending a message fails under `pnpm start`. The guest book requires sign-in and allows one message a minute.
 
 ## Check
 

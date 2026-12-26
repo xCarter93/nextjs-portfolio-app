@@ -1,9 +1,11 @@
 "use server";
 
 import { currentUser } from "@clerk/nextjs/server";
+import { checkBotId } from "botid/server";
 import { updateTag } from "next/cache";
 import { Resend } from "resend";
 import { z } from "zod";
+import { site } from "@/content/site";
 import { ContactEmail } from "./contact-email";
 import { GUEST_BOOK_TAG } from "./guest-book";
 import { prisma } from "./prisma";
@@ -52,11 +54,20 @@ export async function sendMessage(
     };
   }
 
+  const { isBot } = await checkBotId();
+  if (isBot) {
+    return {
+      status: "error",
+      message: `Your message looked automated, so it was not sent. Please email ${site.email} instead.`,
+      values,
+    };
+  }
+
   const resend = new Resend(process.env.RESEND_API_KEY);
   // Resend reports failures in `error` instead of throwing.
   const { error } = await resend.emails.send({
     from: "Portfolio Contact Form <onboarding@resend.dev>",
-    to: "xcarter93@gmail.com",
+    to: site.email,
     subject: `${result.data.name} has reached out!`,
     replyTo: result.data.email,
     react: <ContactEmail {...result.data} />,

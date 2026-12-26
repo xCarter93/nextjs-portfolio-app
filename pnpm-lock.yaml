@@ -191,9 +191,6 @@ importers:
       '@clerk/nextjs':
         specifier: ^7.15.3
         version: 7.15.3(next@16.5.3(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@datadog/browser-rum':
-        specifier: ^7.22.0
-        version: 7.22.0
       '@prisma/adapter-pg':
         specifier: 7.10.1
         version: 7.10.1
@@ -206,6 +203,9 @@ importers:
       '@vercel/speed-insights':
         specifier: ^2.1.1
         version: 2.1.1(next@16.5.3(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+      botid:
+        specifier: ^1.5.17
+        version: 1.5.17(next@16.5.3(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       next:
         specifier: ^16.5.3
         version: 16.5.3(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -391,23 +391,6 @@ packages:
         optional: true
       react-dom:
         optional: true
-
-  '@datadog/browser-core@7.22.0':
-    resolution: {integrity: sha512-j6uOoNyubyU4YQI7klC3TjIEJpsxK9oQmJR6EUzM5BoV/8zw+CCDCb5JwqiEyhYYGF4ZWRRQOV0tEpGqU2Sdyg==}
-
-  '@datadog/browser-rum-core@7.22.0':
-    resolution: {integrity: sha512-afLxn7fOKuN7subcbHqJTwh9rpgOXxDMX5oOPckakfo/OjzqGcC74WKt77oQ++THGNj/Gh7IL4w0oS3pdkHEwA==}
-
-  '@datadog/browser-rum@7.22.0':
-    resolution: {integrity: sha512-BoW2aPLgGvZlA1Rr3teuxZ1dH8Vfh29/huPItl6+aLf730VGpk3/+ihBAsLjE86GOXP46XlQ8b+UQCSHnuwOmQ==}
-    peerDependencies:
-      '@datadog/browser-logs': 7.22.0
-    peerDependenciesMeta:
-      '@datadog/browser-logs':
-        optional: true
-
-  '@datadog/js-core@0.0.26':
-    resolution: {integrity: sha512-4tJ7v5oMF+LE122sP5xjikG0DS9HTHElwvPnqnVfdJR+jYvLbCy4BAa5wrbxZ/OuOSU3lT8q5qrFbkpWTnKj4w==}
 
   '@electric-sql/pglite-socket@0.1.3':
     resolution: {integrity: sha512-LAciWM0M1dCL8hlsxu2venbVZcdxema0BtDfpWYVqr+Y468UADw0pFWidhKw1M8sfJ8rdLT71tjMmnirf/IZRQ==}
@@ -1271,6 +1254,17 @@ packages:
   better-result@2.10.0:
     resolution: {integrity: sha512-oQhh0y1qo2/ZKdAAEvHZAqKKiHOFU5k/bW96fE2ScgQOVkJRiHwB+nOS1SgFsYqRlxMDWvefXi9Q3px7QvgNDw==}
 
+  botid@1.5.17:
+    resolution: {integrity: sha512-XvSYmBfGeXMTAeExtSjypT+K1pE2WPyqaJ8U4XsuXfhGwt9YT0xbbuvWYO8JUkB8VVyKkhNFzxxXpJfIuYlDKA==}
+    peerDependencies:
+      next: '*'
+      react: ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      next:
+        optional: true
+      react:
+        optional: true
+
   c12@3.3.4:
     resolution: {integrity: sha512-cM0ApFQSBXuourJejzwv/AuPRvAxordTyParRVcHjjtXirtkzM0uK2L9TTn9s0cXZbG7E55jCivRQzoxYmRAlA==}
     peerDependencies:
@@ -1992,23 +1986,6 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@datadog/browser-core@7.22.0':
-    dependencies:
-      '@datadog/js-core': 0.0.26
-
-  '@datadog/browser-rum-core@7.22.0':
-    dependencies:
-      '@datadog/browser-core': 7.22.0
-      '@datadog/js-core': 0.0.26
-
-  '@datadog/browser-rum@7.22.0':
-    dependencies:
-      '@datadog/browser-core': 7.22.0
-      '@datadog/browser-rum-core': 7.22.0
-      '@datadog/js-core': 0.0.26
-
-  '@datadog/js-core@0.0.26': {}
-
   '@electric-sql/pglite-socket@0.1.3(@electric-sql/pglite@0.4.3)':
     dependencies:
       '@electric-sql/pglite': 0.4.3
@@ -2701,6 +2678,11 @@ snapshots:
   baseline-browser-mapping@2.11.46: {}
 
   better-result@2.10.0: {}
+
+  botid@1.5.17(next@16.5.3(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
+    optionalDependencies:
+      next: 16.5.3(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
 
   c12@3.3.4:
     dependencies:

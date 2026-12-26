@@ -7,6 +7,10 @@ import jobsBoard from "../../public/projects/jobs-board.jpg";
 import nextjsBlog from "../../public/projects/nextjs-blog.jpg";
 import nextjsEcommerce from "../../public/projects/nextjs-ecommerce-hero.webp";
 import notesApp from "../../public/projects/notes-app-min.webp";
+import onetoolImage from "../../public/projects/onetool.webp";
+import onetoolAutomation from "../../public/projects/onetool-automation.webp";
+import onetoolQuote from "../../public/projects/onetool-quote.webp";
+import onetoolRoute from "../../public/projects/onetool-route.webp";
 import smartbrain from "../../public/projects/smartbrain-project-min.webp";
 import yelpcamp from "../../public/projects/yelpcamp.webp";
 
@@ -22,9 +26,76 @@ export type Project = {
   repo: string;
   /** Omitted when the deployment is offline. */
   live?: string;
+  iosApp?: string;
+  gallery?: { image: StaticImageData; caption: string }[];
 };
 
-export const projects: Project[] = [
+export const onetool: Project = {
+  slug: "onetool",
+  title: "OneTool",
+  tagline: "Quote it. Get it signed. Get paid.",
+  summary:
+    "Business management for HVAC, landscaping, cleaning and the trades. Clients, quotes, e-signatures, scheduling, routing, invoices and card payments.",
+  description:
+    "Most small service businesses run on a spreadsheet, a notes app, a separate invoicing tool and a lot of retyping. OneTool puts the whole job in one place and makes it work from a phone in a truck.",
+  technology: "Next.js",
+  image: onetoolImage,
+  stack: [
+    {
+      name: "Next.js",
+      url: "https://nextjs.org",
+      use: "Marketing site, workspace, client portal and help center",
+    },
+    {
+      name: "Convex",
+      url: "https://www.convex.dev",
+      use: "Real-time database and backend functions",
+    },
+    {
+      name: "Expo",
+      url: "https://expo.dev",
+      use: "React Native app for iPhone and iPad, on the same backend",
+    },
+    {
+      name: "Clerk",
+      url: "https://clerk.com",
+      use: "Users, organizations and seats",
+    },
+    {
+      name: "Stripe Connect",
+      url: "https://stripe.com/connect",
+      use: "Card payments",
+    },
+    { name: "BoldSign", url: "https://boldsign.com", use: "E-signatures" },
+    { name: "Mapbox", url: "https://www.mapbox.com", use: "Routing" },
+    {
+      name: "AI SDK",
+      url: "https://ai-sdk.dev",
+      use: "The assistant that answers questions about the business",
+    },
+  ],
+  repo: "https://github.com/xCarter93/onetool",
+  live: "https://www.onetool.biz",
+  iosApp:
+    "https://apps.apple.com/us/app/onetool-small-business-crm/id6757319255",
+  gallery: [
+    {
+      image: onetoolQuote,
+      caption:
+        "The client reviews and signs the quote on their phone, and it becomes the invoice.",
+    },
+    {
+      image: onetoolRoute,
+      caption: "The day’s visits come back as an optimized driving route.",
+    },
+    {
+      image: onetoolAutomation,
+      caption: "A visual builder for “when this happens, do that” workflows.",
+    },
+  ],
+};
+
+export const olderProjects: Project[] = [
   {
     slug: "coffee-connoisseur",
     title: "Coffee Connoisseur",
@@ -363,6 +434,8 @@ export const projects: Project[] = [
     repo: "https://github.com/xCarter93/YelpCamp",
   },
 ];
+
+export const projects = [onetool, ...olderProjects];
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);

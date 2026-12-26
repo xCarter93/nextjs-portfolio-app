@@ -16,11 +16,11 @@
   "dependencies": {
     "@base-ui/react": "^1.10.0",
     "@clerk/nextjs": "^7.15.3",
-    "@datadog/browser-rum": "^7.22.0",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
+    "botid": "^1.5.17",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

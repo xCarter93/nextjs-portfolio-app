@@ -9,7 +9,7 @@ import {
   type ReactNode,
   useRef,
 } from "react";
-import { projects } from "@/content/projects";
+import { olderProjects, onetool } from "@/content/projects";
 import { site, socials } from "@/content/site";
 import { type App, type AppId, apps } from "./apps";
 import { Link, useDesk } from "./desk";
@@ -21,10 +21,6 @@ import {
   usePreference,
   wallpapers,
 } from "./preferences";
-
-const technologies = [
-  ...new Set(projects.map((project) => project.technology)),
-];
 
 function DropMenu({ label, children }: { label: string; children: ReactNode }) {
   // Rendering inside the header keeps open menus within a landmark.
@@ -95,19 +91,17 @@ function PatrickMenu() {
 export function ProjectsMenu() {
   return (
     <DropMenu label="Projects">
+      <PageItem href={`/projects/${onetool.slug}`}>{onetool.title}</PageItem>
       <PageItem href="/projects">All projects</PageItem>
-      {technologies.map((technology) => (
-        <Menu.Group key={technology}>
-          <Menu.GroupLabel>{technology}</Menu.GroupLabel>
-          {projects
-            .filter((project) => project.technology === technology)
-            .map((project) => (
-              <PageItem key={project.slug} href={`/projects/${project.slug}`}>
-                {project.title}
-              </PageItem>
-            ))}
-        </Menu.Group>
-      ))}
+      <Menu.Separator />
+      <Menu.Group>
+        <Menu.GroupLabel>Older projects</Menu.GroupLabel>
+        {olderProjects.map((project) => (
+          <PageItem key={project.slug} href={`/projects/${project.slug}`}>
+            {project.title}
+          </PageItem>
+        ))}
+      </Menu.Group>
     </DropMenu>
   );
 }

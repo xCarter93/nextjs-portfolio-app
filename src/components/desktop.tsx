@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { projects } from "@/content/projects";
+import { olderProjects, onetool } from "@/content/projects";
 import { site, technologies } from "@/content/site";
 import { AppIcon } from "./app-icon";
 import { apps } from "./apps";
@@ -8,6 +8,7 @@ import { HomeName } from "./home-name";
 import { Wallpaper } from "./wallpaper";
 
 const listFormat = new Intl.ListFormat("en", { type: "conjunction" });
+
 export function Desktop() {
   return (
     <>
@@ -19,18 +20,35 @@ export function Desktop() {
             {site.role} at {site.employer}, {site.location}
           </p>
           <p>{site.intro}</p>
-          <p>{site.belief}</p>
           <p className="home-actions">
-            <Link href="/projects">See the projects</Link>
+            <Link href={`/projects/${onetool.slug}`}>See {onetool.title}</Link>
             <Link href="/contact">Get in touch</Link>
             <a href={site.resume} download>
               Download résumé
             </a>
           </p>
+          <p>{site.belief}</p>
           <p className="home-tech">
             Works with {listFormat.format(technologies)}.
           </p>
         </div>
+        <section className="home-work" aria-label="Projects">
+          <Link href={`/projects/${onetool.slug}`} className="home-feature">
+            <span className="home-feature-tab">{onetool.title}</span>
+            <Image
+              src={onetool.image}
+              alt=""
+              sizes="(max-width: 767px) 92vw, 45vw"
+              preload
+            />
+            <strong>{onetool.tagline}</strong>
+          </Link>
+          <p>{onetool.summary}</p>
+          <Link href="/projects" className="home-folder">
+            <AppIcon id="projects" />
+            {olderProjects.length} older projects
+          </Link>
+        </section>
         <nav className="home-apps" aria-label="Pages">
           <ul>
             {apps.map((app) => (
@@ -43,20 +61,6 @@ export function Desktop() {
             ))}
           </ul>
         </nav>
-        <ul className="home-files" aria-label="Projects">
-          {projects.map((project) => (
-            <li key={project.slug}>
-              <Link href={`/projects/${project.slug}`}>
-                <Image
-                  src={project.image}
-                  alt=""
-                  sizes="(max-width: 767px) 45vw, 170px"
-                />
-                {project.title}
-              </Link>
-            </li>
-          ))}
-        </ul>
       </main>
     </>
   );

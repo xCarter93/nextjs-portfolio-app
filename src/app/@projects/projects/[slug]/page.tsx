@@ -56,6 +56,11 @@ export default async function ProjectPage({
             <p className="lead">{project.tagline}</p>
             <p>{project.summary}</p>
             <p>{project.description}</p>
+            {project.iosApp && (
+              <p>
+                <a href={project.iosApp}>{project.title} on the App Store</a>
+              </p>
+            )}
           </div>
           <section aria-labelledby="stack">
             <h2 id="stack">Stack</h2>
@@ -71,6 +76,12 @@ export default async function ProjectPage({
             </dl>
           </section>
         </div>
+        {project.gallery?.map(({ image, caption }) => (
+          <figure key={caption} className="viewer-figure">
+            <Image src={image} alt="" sizes="(max-width: 767px) 100vw, 900px" />
+            <figcaption>{caption}</figcaption>
+          </figure>
+        ))}
       </article>
     </div>
   );

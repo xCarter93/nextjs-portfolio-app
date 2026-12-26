@@ -6,7 +6,6 @@ import { DeskProvider } from "@/components/desk";
 import { Shell } from "@/components/shell";
 import { site, socials } from "@/content/site";
 import "./globals.css";
-import { Monitoring } from "./monitoring";
 
 const sans = Instrument_Sans({
   subsets: ["latin"],
@@ -84,7 +83,6 @@ export default function RootLayout({
         </DeskProvider>
         <Analytics />
         <SpeedInsights />
-        <Monitoring />
       </body>
     </html>
   );
