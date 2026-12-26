@@ -1,274 +1,131 @@
-# IDE-Style Portfolio
+<h1 align="center">Patrick’s PC</h1>
 
-A modern, interactive portfolio website styled to look and function like a code editor. Built with Next.js 14, TypeScript, and Tailwind CSS.
+<p align="center">
+  My portfolio is a computer. My initials are PC, so it had to be.
+</p>
 
-[Live Demo](https://patrickcarter.dev)
+<p align="center">
+  <a href="https://www.xcarter93.com"><b>Use it at xcarter93.com</b></a> ·
+  <a href="https://www.onetool.biz">OneTool</a> ·
+  <a href="https://www.linkedin.com/in/patrick-carter-306746a8/">LinkedIn</a>
+</p>
 
-![Portfolio Overview](placeholder-for-main-screenshot.png)
+<p align="center">
+  <a href="https://www.xcarter93.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./docs/readme/hero-dark.webp" />
+      <img src="./docs/readme/hero-light.webp" alt="The desktop: Patrick Carter’s name in huge type beside an open OneTool window, with a dock of apps below" />
+    </picture>
+  </a>
+</p>
 
-## Features
+Every page is a window. Open a few, drag them around, snap two side by side, or press <kbd>⌘</kbd> <kbd>K</kbd> and type where you want to go.
 
-### 🎨 IDE-Inspired Design
+<table>
+  <tr>
+    <td width="50%">
+      <img src="./docs/readme/beside.webp" alt="Work experience and Projects open side by side" />
+      <p align="center"><b>Side by side</b><br />Right-click an app in the dock to open it beside the one you’re reading.</p>
+    </td>
+    <td width="50%">
+      <img src="./docs/readme/editor.webp" alt="The About page as a code editor, at night" />
+      <p align="center"><b>About is a code editor</b><br />With a day mode, a night mode and three wallpapers.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="./docs/readme/terminal.webp" alt="Git history as a terminal showing the help command" />
+      <p align="center"><b>Git history is a terminal</b><br />It takes commands. Start with <code>help</code>.</p>
+    </td>
+    <td width="50%">
+      <img src="./docs/readme/menus.webp" alt="The Window menu open over the OneTool project page" />
+      <p align="center"><b>Real menus</b><br />Snap, maximise and minimise by mouse or keyboard.</p>
+    </td>
+  </tr>
+</table>
 
-- File tree navigation in the sidebar
-- Tabbed interface for seamless content switching
-- Syntax-highlighted file icons
-- Status bar with useful information
-- Dark theme optimized for developers
+<p align="center">
+  <img src="./docs/readme/phones.webp" alt="The home screen, OneTool, Work experience and Coding stats on a phone" />
+</p>
+<p align="center"><b>On a phone,</b> it’s one full-screen app at a time.</p>
 
-### ⚡ Interactive Elements
+## Shortcuts
 
-- **Boot Screen**: Custom loading animation on first visit
-- **File Navigation**: Click files in the tree to open them in tabs
-- **Tab Management**:
-  - Open multiple sections simultaneously
-  - Close tabs individually
-  - Tabs persist across navigation
-  - Active tab syncs with current route
+| Keys                                                      | What happens                       |
+| --------------------------------------------------------- | ---------------------------------- |
+| <kbd>⌘</kbd> <kbd>K</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd> | Search pages, projects and actions |
+| <kbd>Shift</kbd> <kbd>←</kbd> or <kbd>→</kbd>             | Snap the window to that side       |
+| <kbd>Shift</kbd> <kbd>↑</kbd>                             | Maximise or restore                |
+| <kbd>Shift</kbd> <kbd>↓</kbd>                             | Minimise                           |
 
-### 📱 Responsive Design
+## How it works
 
-- Adapts seamlessly from mobile to desktop
-- Collapsible sidebar on mobile
-- Optimized layout for all screen sizes
+Under the desktop is an ordinary website. Each window is a Next.js [parallel route](https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes), so every page is server-rendered, has its own URL and works with the back button. Next.js keeps the windows behind the front one mounted, and [`desk.tsx`](./src/components/desk.tsx) tracks which are open, minimised or snapped.
 
-### 📊 Dynamic Features
+| Built with                                                                     | For                                  |
+| ------------------------------------------------------------------------------ | ------------------------------------ |
+| [Next.js 16](https://nextjs.org) and [React 19](https://react.dev)             | Pages and windows                    |
+| [Tailwind CSS 4](https://tailwindcss.com) and [Base UI](https://base-ui.com)   | Styling and accessible menus         |
+| [Prisma 7](https://www.prisma.io) and Postgres                                 | Guest book                           |
+| [Clerk](https://clerk.com)                                                     | Guest book sign-in                   |
+| [Resend](https://resend.com) and [Vercel BotID](https://vercel.com/docs/botid) | Contact form and its spam protection |
+| GitHub and [WakaTime](https://wakatime.com)                                    | Live coding stats                    |
 
-- **Coding Stats**: Real-time WakaTime integration showing coding activity
-- **Guest Book**: Interactive visitor comments section with GitHub authentication
-- **Last Updated**: Automatic timestamp of latest site updates
-- **Contact Terminal**: Command-line style contact form
+## Run it
 
-### 🔧 Technical Highlights
-
-- Server and Client Components optimized for performance
-- Built with Next.js 14 App Router
-- TypeScript for type safety
-- Tailwind CSS for styling
-- Clerk Authentication
-- Prisma ORM with PostgreSQL
-- Deployed on Vercel
-
-## Local Development
-
-1. Clone the repository:
-   \`\`\`bash
-   git clone https://github.com/yourusername/portfolio.git
-   cd portfolio
-   \`\`\`
-
-2. Install dependencies:
-   \`\`\`bash
-   npm install
-   \`\`\`
-
-3. Set up environment variables:
-   \`\`\`bash
-
-# Create a .env file with the following variables (replace with your values)
-
-DATABASE_URL="your_database_url"
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY="your_clerk_publishable_key"
-CLERK_SECRET_KEY="your_clerk_secret_key"
-\`\`\`
-
-4. Run the development server:
-   \`\`\`bash
-   npm run dev
-   \`\`\`
-
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## Project Structure
-
-```bash
-src/
-├── app/ # Next.js 14 app directory and pages
-│ ├── api/ # API routes
-│ ├── (routes)/ # App routes and pages
-│ └── layout.tsx # Root layout
-├── components/ # React components
-│ ├── Background/ # Background effects
-│ ├── IDE/ # IDE-style UI components
-│ └── Terminal/ # Terminal interface
-├── contexts/ # React context providers
-├── lib/ # Utility functions and shared logic
-├── store/ # State management
-└── types/ # TypeScript type definitions
+```sh
+pnpm install
+pnpm dev
 ```
 
-## Key Components
+<details>
+<summary><b>Environment variables</b></summary>
+<br />
 
-### IDE Layout
+Put these in `.env.local`:
 
-- **Sidebar**: File tree navigation
-- **Tabs**: Multi-tab content management
-- **Footer**: Status bar with links and info
+| Variable                                                | Used by                      |
+| ------------------------------------------------------- | ---------------------------- |
+| `POSTGRES_PRISMA_URL`                                   | Guest book                   |
+| `POSTGRES_URL_NON_POOLING`                              | Prisma migrations only       |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` | Guest book sign-in           |
+| `GITHUB_PAT`                                            | Coding stats and git history |
+| `RESEND_API_KEY`                                        | Contact form                 |
 
-### Interactive Features
+The production Clerk keys only work on xcarter93.com. To sign in on localhost, use the keys of a Clerk development instance.
 
-- **Boot Screen**: Appears on first visit with loading animation
-- **Terminal**: Command-line style contact interface
-- **Guest Book**: Visitor comments with authentication
+</details>
 
-## Deployment
+<details>
+<summary><b>Change the content</b></summary>
+<br />
 
-The site is configured for deployment on Vercel with the following features:
+- Copy, jobs and projects live in [`src/content`](./src/content). `onetool` in `projects.ts` is the featured project.
+- GitHub, WakaTime and guest book reads live in [`src/lib`](./src/lib) and are cached for an hour.
 
-- Automatic deployments on push to main
-- Environment variable management
-- Edge functions for optimal performance
-- PostgreSQL database integration
+</details>
 
-## Credits
+<details>
+<summary><b>Add a window</b></summary>
+<br />
 
-- Design inspiration: [wiscaksono.com](https://wiscaksono.com/)
-- Icons: Lucide React, React Icons
-- UI Components: Custom implementation with Tailwind CSS
+1. Create its slot, such as `src/app/@music/music/page.tsx`, with a `default.tsx` that returns `null`.
+2. Add it to `src/components/apps.ts` and draw its icon in `app-icon.tsx`.
+3. Add the slot to `src/app/layout.tsx` and to `useLoadedPages` in `desk.tsx`.
+4. Add its title to `pages` in `src/content/site.ts`.
 
-## License
+</details>
 
-MIT License - feel free to use this for your own portfolio!
+<details>
+<summary><b>Check your work</b></summary>
+<br />
 
----
-
-[Visit Live Site](https://patrickcarter.dev) | [GitHub](https://github.com/xCarter93)
-
-## Architecture
-
-```mermaid
-flowchart TB
-    Client[Client Browser]
-    Next[Next.js 15 App Router]
-    Server[Server Actions]
-    DB[(Postgres DB)]
-    GH[GitHub API]
-    WK[WakaTime API]
-    Clerk[Clerk Auth]
-
-    Client --> Next
-    Next --> Server
-    Server --> DB
-    Server --> GH
-    Server --> WK
-    Client --> Clerk
-    Clerk --> Next
-
-    subgraph Frontend
-        Next --> Pages[Pages]
-        Next --> Components[Components]
-        Components --> IDE[IDE Components]
-        Components --> Charts[Data Visualization]
-        Components --> UI[UI Components]
-        Components --> Background[Dynamic Background]
-        Background --> Sun[Sun/Moon System]
-        Background --> Particles[Particle Effects]
-    end
-
-    subgraph State Management
-        Components --> Zustand[Zustand Store]
-        Components --> Context[React Context]
-    end
-
-    subgraph Data Sources
-        DB --> GuestBook[Guest Book Entries]
-        GH --> GitHistory[Commit History]
-        WK --> CodingStats[Coding Statistics]
-    end
-
-    style Frontend fill:#2d2d2d,stroke:#1e1e1e
-    style State Management fill:#2d2d2d,stroke:#1e1e1e
-    style Data Sources fill:#2d2d2d,stroke:#1e1e1e
+```sh
+pnpm typecheck
+pnpm lint
+pnpm build
 ```
 
-## API Flow
+BotID treats everyone as human in `pnpm dev` and only runs on Vercel, so the contact form fails under `pnpm start`.
 
-```mermaid
-sequenceDiagram
-    participant Client as Browser
-    participant Next as Next.js App
-    participant API as API Routes
-    participant DB as PostgreSQL
-    participant GH as GitHub API
-    participant WK as WakaTime API
-
-    Client->>Next: Visit Page
-
-    alt Coding Stats Page
-        Next->>API: Request Coding Stats
-        API->>WK: Fetch WakaTime Data
-        WK-->>API: Return Stats
-        API-->>Next: Return Processed Stats
-        Next-->>Client: Render Charts
-    end
-
-    alt Git History Page
-        Next->>API: Request Commit History
-        API->>GH: Fetch Repository Commits
-        GH-->>API: Return Commits
-        API-->>Next: Return Formatted History
-        Next-->>Client: Render AG Grid Table
-    end
-
-    alt Guest Book Page
-        Next->>API: Load Guest Book Entries
-        API->>DB: Query Entries
-        DB-->>API: Return Entries
-        API-->>Next: Return Formatted Entries
-        Next-->>Client: Render Guest Book
-
-        Client->>API: Submit New Entry
-        API->>DB: Insert Entry
-        DB-->>API: Confirm Insert
-        API-->>Client: Update UI
-    end
-```
-
-## Features
-
-- VS Code-themed UI with working tabs and navigation
-- Interactive components mimicking IDE functionality
-- Real-time coding statistics visualization
-- Git commit history tracking
-- Guest book functionality
-- Responsive design
-- Dark mode optimized
-
-## Tech Stack
-
-- Next.js 14 (App Router)
-- TypeScript
-- Tailwind CSS
-- Zustand
-- AG Grid
-- Chart.js
-- PostgreSQL
-- Prisma ORM
-
-## Getting Started
-
-1. Clone the repository
-2. Install dependencies: `npm install`
-3. Set up environment variables (see `.env.example`)
-4. Run the development server: `npm run dev`
-5. Open [http://localhost:3000](http://localhost:3000)
-
-## Environment Variables
-
-Create a `.env.local` file with the following variables:
-
-```env
-POSTGRES_URL=
-POSTGRES_PRISMA_URL=
-POSTGRES_URL_NO_SSL=
-POSTGRES_URL_NON_POOLING=
-POSTGRES_USER=
-POSTGRES_HOST=
-POSTGRES_PASSWORD=
-POSTGRES_DATABASE=
-GITHUB_PAT=
-```
-
-## Deployment
-
-The application is deployed on Vercel and uses Vercel Postgres for the database.
+</details>
