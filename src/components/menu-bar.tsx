@@ -3,7 +3,8 @@
 import { useSyncExternalStore } from "react";
 import { apps } from "./apps";
 import { Link, useDesk } from "./desk";
-import { toggleTheme } from "./theme-toggle";
+import { MainMenus, ProjectsMenu } from "./menus";
+import { toggleTheme } from "./preferences";
 
 const bostonTime = new Intl.DateTimeFormat("en-US", {
   timeZone: "America/New_York",
@@ -28,11 +29,16 @@ export function MenuBar({ onSearch }: { onSearch: () => void }) {
   return (
     <header className="menu-bar">
       <Link href="/" className="menu-logo">
-        PC<span className="sr-only"> desktop</span>
+        PC<span className="sr-only">, show desktop</span>
       </Link>
-      <span className="menu-title">
-        {apps.find((app) => app.id === active)?.title ?? "Desktop"}
-      </span>
+      <MainMenus />
+      <div className="menu-title">
+        {active === "projects" ? (
+          <ProjectsMenu />
+        ) : (
+          (apps.find((app) => app.id === active)?.title ?? "Desktop")
+        )}
+      </div>
       <div className="menu-actions">
         <button type="button" onClick={onSearch}>
           <svg viewBox="0 0 16 16" aria-hidden="true">

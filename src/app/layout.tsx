@@ -64,11 +64,11 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body>
-        {/* Applies a saved day/night choice before first paint. */}
+        {/* Restores saved preferences before first paint. */}
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: static string
           dangerouslySetInnerHTML={{
-            __html: `const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t`,
+            __html: `for(const k of ["theme","wallpaper"]){const v=localStorage.getItem(k);if(v)document.documentElement.dataset[k]=v}`,
           }}
         />
         <script

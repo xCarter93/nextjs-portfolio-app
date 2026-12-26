@@ -16,16 +16,27 @@ import {
 } from "react";
 import { getProject } from "@/content/projects";
 import { pages, site } from "@/content/site";
-import { type AppId, appForPath } from "./apps";
+import { type App, type AppId, appForPath, apps } from "./apps";
+
+export type Snap = "left" | "right" | "full";
 
 type Desk = {
   /** Open windows, back to front. */
   open: AppId[];
+  /** Open windows that aren't minimised, back to front. */
+  visible: AppId[];
   active?: AppId;
+  snaps: Partial<Record<AppId, Snap>>;
   /** The page each window shows, including windows that were closed. */
   loaded: Partial<Record<AppId, string>>;
   go: (href: string) => void;
   close: (id: AppId) => void;
+  minimise: (id: AppId) => void;
+  /** Snaps a window, or puts it back if it is already snapped there. */
+  snap: (id: AppId, to: Snap) => void;
+  unsnap: (id: AppId) => void;
+  /** Splits the screen between the active window and another one. */
+  openAlongside: (id: AppId) => void;
 };
 
 const NOT_FOUND_SEGMENT = "/_not-found";
@@ -80,13 +91,20 @@ export function DeskProvider({ children }: { children: ReactNode }) {
   const isNotFound = useSelectedLayoutSegments().includes(NOT_FOUND_SEGMENT);
 
   const [stack, setStack] = useState<AppId[]>(current ? [current] : []);
+  const [minimised, setMinimised] = useState<AppId[]>([]);
+  const [snaps, setSnaps] = useState<Desk["snaps"]>({});
   const [seenPath, setSeenPath] = useState(pathname);
   if (pathname !== seenPath) {
     setSeenPath(pathname);
-    if (current) setStack([...stack.filter((id) => id !== current), current]);
+    if (current) {
+      setStack([...stack.filter((id) => id !== current), current]);
+      setMinimised(minimised.filter((id) => id !== current));
+    }
   }
   // Going back can restore a state from before a window was loaded.
   const open = stack.filter((id) => loaded[id]);
+  const visible = open.filter((id) => !minimised.includes(id));
+  const active = current && visible.at(-1);
 
   // Raising a loaded window skips the router, which is what sets the title.
   useEffect(() => {
@@ -106,16 +124,53 @@ export function DeskProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  function close(id: AppId) {
-    const remaining = open.filter((openId) => openId !== id);
-    const next = remaining.at(-1);
-    setStack(remaining);
+  function showNextAfter(id: AppId) {
+    if (id !== active) return;
+    const next = visible.filter((visibleId) => visibleId !== id).at(-1);
     go((next && loaded[next]) ?? "/");
+  }
+
+  function close(id: AppId) {
+    setStack(stack.filter((openId) => openId !== id));
+    unsnap(id);
+    showNextAfter(id);
+  }
+
+  function minimise(id: AppId) {
+    setMinimised([...minimised, id]);
+    showNextAfter(id);
+  }
+
+  function unsnap(id: AppId) {
+    setSnaps(({ [id]: _, ...others }) => others);
+  }
+
+  function snap(id: AppId, to: Snap) {
+    if (snaps[id] === to) unsnap(id);
+    else setSnaps({ ...snaps, [id]: to });
+  }
+
+  function openAlongside(id: AppId) {
+    if (!active) return;
+    setSnaps({ ...snaps, [active]: "left", [id]: "right" });
+    go(loaded[id] ?? (apps.find((other) => other.id === id) as App).path);
   }
 
   return (
     <DeskContext
-      value={{ open, active: current && open.at(-1), loaded, go, close }}
+      value={{
+        open,
+        visible,
+        active,
+        loaded,
+        snaps,
+        go,
+        close,
+        minimise,
+        snap,
+        unsnap,
+        openAlongside,
+      }}
     >
       {children}
     </DeskContext>

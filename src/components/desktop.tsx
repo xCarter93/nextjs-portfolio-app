@@ -5,31 +5,9 @@ import { AppIcon } from "./app-icon";
 import { apps } from "./apps";
 import { Link } from "./desk";
 import { HomeName } from "./home-name";
+import { Wallpaper } from "./wallpaper";
 
 const listFormat = new Intl.ListFormat("en", { type: "conjunction" });
-const ELLIPSES = 44;
-
-export function Wallpaper() {
-  return (
-    <svg
-      className="wallpaper"
-      viewBox="-500 -500 1000 1000"
-      preserveAspectRatio="xMidYMid slice"
-      aria-hidden="true"
-    >
-      {Array.from({ length: ELLIPSES }, (_, i) => (
-        <ellipse
-          // biome-ignore lint/suspicious/noArrayIndexKey: fixed geometry
-          key={i}
-          rx={470 - i * 3}
-          ry={150 + i * 3}
-          transform={`rotate(${(i * 180) / ELLIPSES})`}
-        />
-      ))}
-    </svg>
-  );
-}
-
 export function Desktop() {
   return (
     <>

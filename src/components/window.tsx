@@ -9,10 +9,9 @@ import {
   useState,
 } from "react";
 import type { App } from "./apps";
-import { Link, useDesk } from "./desk";
+import { type Snap, useDesk } from "./desk";
 
 type Rect = { x: number; y: number; width: number; height: number };
-type Snap = "left" | "right" | "full";
 
 const MIN_WIDTH = 480;
 const MIN_HEIGHT = 320;
@@ -34,10 +33,10 @@ export function AppWindow({
 }) {
   const desk = useDesk();
   const active = desk.active === app.id;
+  const snap = desk.snaps[app.id];
   const frame = useRef<HTMLDivElement>(null);
   const grab = useRef<{ x: number; y: number; rect: Rect } | null>(null);
   const [rect, setRect] = useState<Rect | null>(null);
-  const [snap, setSnap] = useState<Snap | null>(null);
   const [snapPreview, setSnapPreview] = useState<Snap | null>(null);
 
   function currentRect(): Rect | undefined {
@@ -64,12 +63,12 @@ export function AppWindow({
     const box = currentRect();
     if (!box) return;
     if (event.key === "Home" || event.key === "End") {
-      setSnap(event.key === "Home" ? "left" : "right");
+      desk.snap(app.id, event.key === "Home" ? "left" : "right");
     } else {
       const direction = ARROWS[event.key];
       if (!direction) return;
       const [dx, dy] = direction.map((unit) => unit * KEY_STEP);
-      setSnap(null);
+      desk.unsnap(app.id);
       setRect(
         event.shiftKey
           ? {
@@ -90,7 +89,7 @@ export function AppWindow({
     const dy = event.clientY - start.y;
     if (!rect && !snap && Math.hypot(dx, dy) < 4) return;
 
-    setSnap(null);
+    desk.unsnap(app.id);
     setSnapPreview(
       event.clientX < EDGE
         ? "left"
@@ -110,7 +109,7 @@ export function AppWindow({
   function resize(event: PointerEvent<HTMLElement>) {
     const start = grab.current;
     if (!start) return;
-    setSnap(null);
+    desk.unsnap(app.id);
     setRect({
       ...start.rect,
       width: Math.max(MIN_WIDTH, start.rect.width + event.clientX - start.x),
@@ -120,7 +119,7 @@ export function AppWindow({
 
   function release() {
     grab.current = null;
-    if (snapPreview) setSnap(snapPreview);
+    if (snapPreview) desk.snap(app.id, snapPreview);
     setSnapPreview(null);
   }
 
@@ -148,7 +147,7 @@ export function AppWindow({
         data-window={app.id}
         data-active={active}
         data-placed={rect !== null}
-        hidden={!desk.active}
+        hidden={!desk.active || !desk.visible.includes(app.id)}
         className={`window ${snap ? `snap-${snap}` : ""}`}
         style={style}
         onPointerDown={
@@ -162,7 +161,7 @@ export function AppWindow({
           onPointerMove={drag}
           onPointerUp={release}
           onPointerCancel={release}
-          onDoubleClick={() => setSnap(snap === "full" ? null : "full")}
+          onDoubleClick={() => desk.snap(app.id, "full")}
         >
           <button
             type="button"
@@ -181,17 +180,22 @@ export function AppWindow({
             onPointerDown={(event) => active && event.stopPropagation()}
             onDoubleClick={(event) => event.stopPropagation()}
           >
-            <Link href="/" aria-label="Show desktop" title="Show desktop">
+            <button
+              type="button"
+              aria-label={`Minimise ${app.title}`}
+              title="Minimise"
+              onClick={() => desk.minimise(app.id)}
+            >
               <svg viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M3 12h10" />
               </svg>
-            </Link>
+            </button>
             <button
               type="button"
               aria-pressed={snap === "full"}
               aria-label={`Maximise ${app.title}`}
               title="Maximise"
-              onClick={() => setSnap(snap === "full" ? null : "full")}
+              onClick={() => desk.snap(app.id, "full")}
             >
               <svg viewBox="0 0 16 16" aria-hidden="true">
                 {snap === "full" ? (

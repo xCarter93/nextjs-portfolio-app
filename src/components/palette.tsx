@@ -5,24 +5,36 @@ import { projects } from "@/content/projects";
 import { site, socials } from "@/content/site";
 import { apps } from "./apps";
 import { useDesk } from "./desk";
-import { toggleTheme } from "./theme-toggle";
+import { toggleTheme } from "./preferences";
 
-type Command = { label: string; hint: string; href?: string; run?: () => void };
+type Command = {
+  group: string;
+  label: string;
+  hint?: string;
+  href?: string;
+  run?: () => void;
+};
 
 const commands: Command[] = [
-  ...apps.map((app) => ({ label: app.title, hint: "Open", href: app.path })),
+  ...apps.map((app) => ({ group: "Pages", label: app.title, href: app.path })),
   ...projects.map((project) => ({
+    group: "Projects",
     label: project.title,
-    hint: `${project.technology} project`,
+    hint: project.technology,
     href: `/projects/${project.slug}`,
   })),
-  { label: "Show desktop", hint: "Window", href: "/" },
-  { label: "Switch day / night", hint: "Appearance", run: toggleTheme },
-  { label: "Résumé", hint: "PDF", href: site.resume },
-  { label: "Email Patrick", hint: site.email, href: `mailto:${site.email}` },
+  { group: "Actions", label: "Show desktop", href: "/" },
+  { group: "Actions", label: "Switch day / night", run: toggleTheme },
+  { group: "Actions", label: "Résumé", hint: "PDF", href: site.resume },
+  {
+    group: "Actions",
+    label: "Email Patrick",
+    hint: site.email,
+    href: `mailto:${site.email}`,
+  },
   ...socials.map((social) => ({
+    group: "Elsewhere",
     label: social.name,
-    hint: "New tab",
     href: social.url,
   })),
 ];
@@ -50,8 +62,10 @@ export function Palette({
     }
   }, [open]);
 
-  const matches = commands.filter(({ label, hint }) =>
-    `${label} ${hint}`.toLowerCase().includes(query.trim().toLowerCase()),
+  const matches = commands.filter(({ group, label, hint = "" }) =>
+    `${group} ${label} ${hint}`
+      .toLowerCase()
+      .includes(query.trim().toLowerCase()),
   );
 
   useEffect(() => {
@@ -106,25 +120,39 @@ export function Palette({
         }}
       />
       <div role="listbox" id={listId} aria-label="Results">
-        {matches.map((command, index) => (
-          // biome-ignore lint/a11y/useKeyWithClickEvents: the combobox input handles keys
-          <div
-            key={`${command.label}-${command.hint}`}
-            id={`${listId}-${index}`}
-            role="option"
-            tabIndex={-1}
-            aria-selected={index === selected}
-            onPointerMove={() => setSelected(index)}
-            onClick={() => run(command)}
-          >
-            <span>{command.label}</span>
-            <span className="palette-hint">{command.hint}</span>
-          </div>
-        ))}
+        {Object.entries(Object.groupBy(matches, ({ group }) => group)).map(
+          ([group, groupMatches = []]) => (
+            // biome-ignore lint/a11y/useSemanticElements: a listbox can't contain a fieldset
+            <div key={group} role="group" aria-label={group}>
+              <p aria-hidden="true">{group}</p>
+              {groupMatches.map((command) => {
+                const index = matches.indexOf(command);
+                return (
+                  // biome-ignore lint/a11y/useKeyWithClickEvents: the combobox input handles keys
+                  <div
+                    key={command.label}
+                    id={`${listId}-${index}`}
+                    role="option"
+                    tabIndex={-1}
+                    aria-selected={index === selected}
+                    onPointerMove={() => setSelected(index)}
+                    onClick={() => run(command)}
+                  >
+                    <span>{command.label}</span>
+                    <span className="palette-hint">{command.hint}</span>
+                  </div>
+                );
+              })}
+            </div>
+          ),
+        )}
       </div>
       {matches.length === 0 && (
         <p className="palette-empty">Nothing matches “{query}”.</p>
       )}
+      <p className="palette-keys">
+        <kbd>↑ ↓</kbd> choose <kbd>Enter</kbd> open <kbd>Esc</kbd> close
+      </p>
     </dialog>
   );
 }

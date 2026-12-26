@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { apps } from "@/components/apps";
 import { useDesk } from "@/components/desk";
-import { toggleTheme } from "@/components/theme-toggle";
+import { toggleTheme } from "@/components/preferences";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 

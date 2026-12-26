@@ -5,6 +5,7 @@ import { type AppId, apps } from "./apps";
 import { useDesk } from "./desk";
 import { Dock } from "./dock";
 import { MenuBar } from "./menu-bar";
+import { DesktopContextMenu } from "./menus";
 import { Palette } from "./palette";
 import { AppWindow } from "./window";
 
@@ -15,7 +16,7 @@ export function Shell({
   desktop: ReactNode;
   windows: Record<AppId, ReactNode>;
 }) {
-  const { open, active } = useDesk();
+  const { open, active, go, snap, minimise } = useDesk();
 
   const previousActive = useRef(active);
   useEffect(() => {
@@ -33,11 +34,28 @@ export function Shell({
       if ((event.metaKey || event.ctrlKey) && event.key === "k") {
         event.preventDefault();
         setPaletteOpen((isOpen) => !isOpen);
+        return;
       }
+
+      const target = event.target as HTMLElement;
+      if (
+        !active ||
+        event.defaultPrevented ||
+        !event.shiftKey ||
+        !getSelection()?.isCollapsed ||
+        target.closest("input, textarea, dialog, [role^=menu]")
+      )
+        return;
+      if (event.key === "ArrowLeft") snap(active, "left");
+      else if (event.key === "ArrowRight") snap(active, "right");
+      else if (event.key === "ArrowUp") snap(active, "full");
+      else if (event.key === "ArrowDown") minimise(active);
+      else return;
+      event.preventDefault();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  });
 
   return (
     <div className="desk">
@@ -46,14 +64,29 @@ export function Shell({
       </a>
       <MenuBar onSearch={() => setPaletteOpen(true)} />
       <div className="workspace">
-        <div
-          id={active ? undefined : "content"}
-          className="desktop"
-          tabIndex={-1}
-          inert={Boolean(active)}
+        <DesktopContextMenu
+          trigger={
+            // biome-ignore lint/a11y/noStaticElementInteractions: pointer shortcut for the dock's Desktop link
+            // biome-ignore lint/a11y/useKeyWithClickEvents: same
+            <div
+              className="desktop"
+              // With a window in front, the desktop is one big "show desktop" target.
+              onClick={active ? () => go("/") : undefined}
+              onContextMenu={(event) => {
+                if ((event.target as HTMLElement).closest("a"))
+                  event.stopPropagation();
+              }}
+            />
+          }
         >
-          {desktop}
-        </div>
+          <div
+            id={active ? undefined : "content"}
+            tabIndex={-1}
+            inert={Boolean(active)}
+          >
+            {desktop}
+          </div>
+        </DesktopContextMenu>
         {apps
           .filter((app) => open.includes(app.id))
           .map((app) => (

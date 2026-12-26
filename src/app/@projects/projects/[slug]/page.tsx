@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Link } from "@/components/desk";
 import { getProject, projects } from "@/content/projects";
+import { Toolbar } from "./toolbar";
 
 export const dynamicParams = false;
 
@@ -42,9 +43,7 @@ export default async function ProjectPage({
         </ul>
       </nav>
       <article>
-        <Link href="/projects" className="viewer-back">
-          All projects
-        </Link>
+        <Toolbar slug={slug} />
         <Image
           src={project.image}
           alt={`${project.title} screenshot`}
@@ -57,16 +56,6 @@ export default async function ProjectPage({
             <p className="lead">{project.tagline}</p>
             <p>{project.summary}</p>
             <p>{project.description}</p>
-            <p className="viewer-links">
-              {project.live && (
-                <a href={project.live} className="button">
-                  Open the live site
-                </a>
-              )}
-              <a href={project.repo} className="button button-quiet">
-                View the code on GitHub
-              </a>
-            </p>
           </div>
           <section aria-labelledby="stack">
             <h2 id="stack">Stack</h2>

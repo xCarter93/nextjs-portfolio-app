@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Link } from "@/components/desk";
-import { Wallpaper } from "@/components/desktop";
+import { Wallpaper } from "@/components/wallpaper";
 
 export const metadata: Metadata = { title: "Not found" };
 
