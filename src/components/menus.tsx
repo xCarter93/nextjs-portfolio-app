@@ -3,7 +3,12 @@
 import { ContextMenu } from "@base-ui/react/context-menu";
 import { Menu } from "@base-ui/react/menu";
 import { Menubar } from "@base-ui/react/menubar";
-import type { ComponentProps, ReactElement, ReactNode } from "react";
+import {
+  type ComponentProps,
+  type ReactElement,
+  type ReactNode,
+  useRef,
+} from "react";
 import { projects } from "@/content/projects";
 import { site, socials } from "@/content/site";
 import { type App, type AppId, apps } from "./apps";
@@ -22,10 +27,13 @@ const technologies = [
 ];
 
 function DropMenu({ label, children }: { label: string; children: ReactNode }) {
+  // Rendering inside the header keeps open menus within a landmark.
+  const container = useRef<HTMLDivElement>(null);
   return (
-    <Menu.Root modal={false}>
+    <Menu.Root>
       <Menu.Trigger className="menu-trigger">{label}</Menu.Trigger>
-      <Menu.Portal>
+      <div ref={container} />
+      <Menu.Portal container={container}>
         <Menu.Positioner
           align="start"
           collisionPadding={8}

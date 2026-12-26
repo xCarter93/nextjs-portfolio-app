@@ -12,6 +12,8 @@ export type FormState = {
   status: "idle" | "success" | "error";
   message?: string;
   fieldErrors?: Record<string, string[] | undefined>;
+  /** What was submitted, so a failed form can be filled in again. */
+  values?: Record<string, string>;
 };
 
 const contactSchema = z.object({
@@ -34,12 +36,19 @@ export async function sendMessage(
   _previous: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  const result = contactSchema.safeParse(Object.fromEntries(formData));
+  const values = Object.fromEntries(
+    ["name", "email", "message"].map((name) => [
+      name,
+      String(formData.get(name) ?? ""),
+    ]),
+  );
+  const result = contactSchema.safeParse(values);
   if (!result.success) {
     return {
       status: "error",
       message: "Please fix the highlighted fields.",
       fieldErrors: z.flattenError(result.error).fieldErrors,
+      values,
     };
   }
 
@@ -57,6 +66,7 @@ export async function sendMessage(
     return {
       status: "error",
       message: "Your message was not sent. Please try again or email directly.",
+      values,
     };
   }
   return {

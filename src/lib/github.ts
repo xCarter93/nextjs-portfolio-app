@@ -17,6 +17,7 @@ async function github<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 type ProfileResponse = {
+  errors?: { message: string }[];
   data: {
     user: {
       avatarUrl: string;
@@ -38,7 +39,7 @@ type ProfileResponse = {
 };
 
 export async function getGitHubProfile() {
-  const { data } = await github<ProfileResponse>("/graphql", {
+  const { data, errors } = await github<ProfileResponse>("/graphql", {
     method: "POST",
     body: JSON.stringify({
       query: `query ($login: String!) {
@@ -60,6 +61,8 @@ export async function getGitHubProfile() {
       variables: { login: LOGIN },
     }),
   });
+  // GraphQL reports failures with a 200 status.
+  if (errors) throw new Error(`GitHub: ${errors[0].message}`);
   const { user } = data;
   const calendar = user.contributionsCollection.contributionCalendar;
   return {

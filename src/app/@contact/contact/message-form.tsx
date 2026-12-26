@@ -10,15 +10,9 @@ const fields = [
 ] as const;
 
 export function MessageForm() {
-  const [state, action, pending] = useActionState(
-    async (...[previous, formData]: Parameters<typeof sendMessage>) => ({
-      ...(await sendMessage(previous, formData)),
-      submitted: Object.fromEntries(formData) as Record<string, string>,
-    }),
-    { status: "idle", submitted: {} },
-  );
-  // React resets the form after an action, so put failed input back.
-  const values = state.status === "error" ? state.submitted : {};
+  const [state, action, pending] = useActionState(sendMessage, {
+    status: "idle",
+  });
 
   const errorProps = (name: string) =>
     state.fieldErrors?.[name] && {
@@ -44,7 +38,7 @@ export function MessageForm() {
             id={name}
             name={name}
             required
-            defaultValue={values[name]}
+            defaultValue={state.values?.[name]}
             {...field}
             {...errorProps(name)}
           />
@@ -58,7 +52,7 @@ export function MessageForm() {
           name="message"
           required
           maxLength={1000}
-          defaultValue={values.message}
+          defaultValue={state.values?.message}
           {...errorProps("message")}
         />
         {error("message")}

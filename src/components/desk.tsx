@@ -113,6 +113,7 @@ export function DeskProvider({ children }: { children: ReactNode }) {
   }, [pathname]);
 
   function go(href: string) {
+    if (href === pathname) return;
     if (isNotFound) {
       // The error page took the desktop's place, so load the desktop again.
       window.location.assign(href);
