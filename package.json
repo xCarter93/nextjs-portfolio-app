@@ -6,7 +6,7 @@
   "packageManager": "pnpm@12.29.0",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start",
     "lint": "biome check",
     "format": "biome check --write",
