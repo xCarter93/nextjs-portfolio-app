@@ -44,21 +44,21 @@ export async function sendMessage(
       String(formData.get(name) ?? ""),
     ]),
   );
+  const { isBot } = await checkBotId();
+  if (isBot) {
+    return {
+      status: "error",
+      message: `Your message looked automated, so it was not sent. Please email ${site.email} instead.`,
+      values,
+    };
+  }
+
   const result = contactSchema.safeParse(values);
   if (!result.success) {
     return {
       status: "error",
       message: "Please fix the highlighted fields.",
       fieldErrors: z.flattenError(result.error).fieldErrors,
-      values,
-    };
-  }
-
-  const { isBot } = await checkBotId();
-  if (isBot) {
-    return {
-      status: "error",
-      message: `Your message looked automated, so it was not sent. Please email ${site.email} instead.`,
       values,
     };
   }
