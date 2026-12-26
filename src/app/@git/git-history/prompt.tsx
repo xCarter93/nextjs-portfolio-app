@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { apps } from "@/components/apps";
 import { useDesk } from "@/components/desk";
 import { toggleTheme } from "@/components/theme-toggle";
@@ -28,6 +28,12 @@ export function Prompt() {
   const [lines, setLines] = useState<
     { id: number; input: string; output: string }[]
   >([]);
+
+  const log = useRef<HTMLDivElement>(null);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs for every new line
+  useEffect(() => {
+    log.current?.scrollTo(0, log.current.scrollHeight);
+  }, [lines]);
 
   function run(input: string) {
     const [command, argument = ""] = input.split(/\s+/);
@@ -59,7 +65,12 @@ export function Prompt() {
 
   return (
     <div className="prompt">
-      <div role="log" aria-label="Terminal output">
+      <div
+        ref={log}
+        role="log"
+        aria-label="Terminal output"
+        tabIndex={lines.length ? 0 : undefined}
+      >
         {lines.map((line) => (
           <pre key={line.id}>
             <b>% {line.input}</b>

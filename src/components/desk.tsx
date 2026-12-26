@@ -28,6 +28,8 @@ type Desk = {
   close: (id: AppId) => void;
 };
 
+const NOT_FOUND_SEGMENT = "/_not-found";
+
 const DeskContext = createContext<Desk | null>(null);
 
 export function useDesk() {
@@ -72,14 +74,19 @@ export function DeskProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const loaded = useLoadedPages();
-  const current = appForPath(pathname)?.id;
+  const app = appForPath(pathname);
+  // Missing pages under an app's path load nothing into its slot.
+  const current = app && loaded[app.id] === pathname ? app.id : undefined;
+  const isNotFound = useSelectedLayoutSegments().includes(NOT_FOUND_SEGMENT);
 
-  const [open, setOpen] = useState<AppId[]>(current ? [current] : []);
+  const [stack, setStack] = useState<AppId[]>(current ? [current] : []);
   const [seenPath, setSeenPath] = useState(pathname);
   if (pathname !== seenPath) {
     setSeenPath(pathname);
-    if (current) setOpen([...open.filter((id) => id !== current), current]);
+    if (current) setStack([...stack.filter((id) => id !== current), current]);
   }
+  // Going back can restore a state from before a window was loaded.
+  const open = stack.filter((id) => loaded[id]);
 
   // Raising a loaded window skips the router, which is what sets the title.
   useEffect(() => {
@@ -88,15 +95,21 @@ export function DeskProvider({ children }: { children: ReactNode }) {
   }, [pathname]);
 
   function go(href: string) {
-    const isLoaded = href === "/" || Object.values(loaded).includes(href);
-    if (isLoaded) window.history.pushState(null, "", href);
-    else router.push(href);
+    if (isNotFound) {
+      // The error page took the desktop's place, so load the desktop again.
+      window.location.assign(href);
+    } else if (href === "/" || Object.values(loaded).includes(href)) {
+      window.history.pushState(null, "", href);
+      window.scrollTo(0, 0);
+    } else {
+      router.push(href);
+    }
   }
 
   function close(id: AppId) {
     const remaining = open.filter((openId) => openId !== id);
     const next = remaining.at(-1);
-    setOpen(remaining);
+    setStack(remaining);
     go((next && loaded[next]) ?? "/");
   }
 

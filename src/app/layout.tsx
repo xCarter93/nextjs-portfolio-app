@@ -68,7 +68,7 @@ export default function RootLayout({
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: static string
           dangerouslySetInnerHTML={{
-            __html: `const t=localStorage.getItem("theme");if(t)document.documentElement.style.colorScheme=t`,
+            __html: `const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t`,
           }}
         />
         <script

@@ -1,7 +1,9 @@
 import { SignInButton } from "@clerk/nextjs";
 import { currentUser } from "@clerk/nextjs/server";
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { Suspense } from "react";
+import { Loading } from "@/components/loading";
 import { getGuestBookEntries } from "@/lib/guest-book";
 import { SignForm } from "./sign-form";
 
@@ -31,6 +33,8 @@ async function Sign() {
 }
 
 async function Entries() {
+  // Read at request time so a database outage can't fail the build.
+  await connection();
   const entries = await getGuestBookEntries();
   return (
     <ol className="entries">
@@ -53,10 +57,10 @@ export default function GuestBookPage() {
   return (
     <div className="guest-book">
       <h1>Guest book</h1>
-      <Suspense fallback={<p className="loading">Checking sign-in…</p>}>
+      <Suspense fallback={<Loading>Checking sign-in…</Loading>}>
         <Sign />
       </Suspense>
-      <Suspense fallback={<p className="loading">Opening the book…</p>}>
+      <Suspense fallback={<Loading>Opening the book…</Loading>}>
         <Entries />
       </Suspense>
     </div>

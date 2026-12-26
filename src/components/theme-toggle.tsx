@@ -1,13 +1,10 @@
 "use client";
 
-export const THEME_KEY = "theme";
-
 export function toggleTheme() {
-  const isDark =
-    getComputedStyle(document.documentElement).colorScheme === "dark" ||
-    (!document.documentElement.style.colorScheme &&
-      matchMedia("(prefers-color-scheme: dark)").matches);
-  const next = isDark ? "light" : "dark";
-  document.documentElement.style.colorScheme = next;
-  localStorage.setItem(THEME_KEY, next);
+  const root = document.documentElement;
+  const isDark = root.dataset.theme
+    ? root.dataset.theme === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = isDark ? "light" : "dark";
+  localStorage.setItem("theme", root.dataset.theme);
 }

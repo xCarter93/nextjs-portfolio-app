@@ -2,6 +2,7 @@
 
 import {
   type CSSProperties,
+  type KeyboardEvent,
   type PointerEvent,
   type ReactNode,
   useRef,
@@ -16,6 +17,13 @@ type Snap = "left" | "right" | "full";
 const MIN_WIDTH = 480;
 const MIN_HEIGHT = 320;
 const EDGE = 12;
+const KEY_STEP = 32;
+const ARROWS: Record<string, [number, number]> = {
+  ArrowLeft: [-1, 0],
+  ArrowRight: [1, 0],
+  ArrowUp: [0, -1],
+  ArrowDown: [0, 1],
+};
 
 export function AppWindow({
   app,
@@ -32,21 +40,47 @@ export function AppWindow({
   const [snap, setSnap] = useState<Snap | null>(null);
   const [snapPreview, setSnapPreview] = useState<Snap | null>(null);
 
-  function startGrab(event: PointerEvent<HTMLElement>) {
-    if (event.button !== 0 || !frame.current?.offsetParent) return;
+  function currentRect(): Rect | undefined {
+    const parent = frame.current?.offsetParent;
+    if (!frame.current || !parent) return;
     const box = frame.current.getBoundingClientRect();
-    const workspace = frame.current.offsetParent.getBoundingClientRect();
-    grab.current = {
-      x: event.clientX,
-      y: event.clientY,
-      rect: {
-        x: box.x - workspace.x,
-        y: box.y - workspace.y,
-        width: box.width,
-        height: box.height,
-      },
+    const workspace = parent.getBoundingClientRect();
+    return {
+      x: box.x - workspace.x,
+      y: box.y - workspace.y,
+      width: box.width,
+      height: box.height,
     };
+  }
+
+  function startGrab(event: PointerEvent<HTMLElement>) {
+    const box = currentRect();
+    if (event.button !== 0 || !box) return;
+    grab.current = { x: event.clientX, y: event.clientY, rect: box };
     event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function moveWithKeys(event: KeyboardEvent) {
+    const box = currentRect();
+    if (!box) return;
+    if (event.key === "Home" || event.key === "End") {
+      setSnap(event.key === "Home" ? "left" : "right");
+    } else {
+      const direction = ARROWS[event.key];
+      if (!direction) return;
+      const [dx, dy] = direction.map((unit) => unit * KEY_STEP);
+      setSnap(null);
+      setRect(
+        event.shiftKey
+          ? {
+              ...box,
+              width: Math.max(MIN_WIDTH, box.width + dx),
+              height: Math.max(MIN_HEIGHT, box.height + dy),
+            }
+          : { ...box, x: box.x + dx, y: box.y + dy },
+      );
+    }
+    event.preventDefault();
   }
 
   function drag(event: PointerEvent<HTMLElement>) {
@@ -68,8 +102,8 @@ export function AppWindow({
     );
     setRect({
       ...start.rect,
-      x: Math.max(120 - start.rect.width, start.rect.x + dx),
-      y: Math.max(0, start.rect.y + dy),
+      x: start.rect.x + dx,
+      y: start.rect.y + dy,
     });
   }
 
@@ -130,7 +164,16 @@ export function AppWindow({
           onPointerCancel={release}
           onDoubleClick={() => setSnap(snap === "full" ? null : "full")}
         >
-          <span className="window-title">{app.title}</span>
+          <button
+            type="button"
+            className="window-title"
+            inert={!active}
+            aria-label={`Move or resize ${app.title}`}
+            title="Drag to move. Arrow keys move, Shift + arrows resize, Home and End snap to a side."
+            onKeyDown={moveWithKeys}
+          >
+            {app.title}
+          </button>
           {/* biome-ignore lint/a11y/noStaticElementInteractions: keeps clicks on the buttons from starting a drag */}
           <div
             className="window-controls"

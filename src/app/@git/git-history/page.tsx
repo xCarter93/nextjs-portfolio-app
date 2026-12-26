@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { Loading } from "@/components/loading";
 import { getCommits } from "@/lib/github";
 import { Prompt } from "./prompt";
 
@@ -53,7 +54,7 @@ export default function GitHistoryPage() {
         <span aria-hidden="true">patrick@pc ~ % </span>git log
         <span className="sr-only">: history of this site</span>
       </h1>
-      <Suspense fallback={<p className="terminal-note">Fetching commits…</p>}>
+      <Suspense fallback={<Loading>Fetching commits…</Loading>}>
         <Log />
       </Suspense>
       <Prompt />

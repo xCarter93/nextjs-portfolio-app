@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { Loading } from "@/components/loading";
 import { getGitHubProfile } from "@/lib/github";
 import {
   getCodingActivity,
@@ -74,11 +75,11 @@ export default function CodingStatsPage() {
   return (
     <div className="stats">
       <h1>Coding stats</h1>
-      <Suspense fallback={<p className="loading">Asking GitHub…</p>}>
+      <Suspense fallback={<Loading>Asking GitHub…</Loading>}>
         <GitHub />
       </Suspense>
       <div className="stats-pair">
-        <Suspense fallback={<p className="loading">Asking WakaTime…</p>}>
+        <Suspense fallback={<Loading>Asking WakaTime…</Loading>}>
           <WakaTime />
         </Suspense>
       </div>
