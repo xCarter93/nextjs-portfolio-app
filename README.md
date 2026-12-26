@@ -51,25 +51,25 @@ Every page is a window. Open a few, drag them around, snap two side by side, or 
 
 ## Shortcuts
 
-| Keys | What happens |
-| --- | --- |
+| Keys                                                      | What happens                       |
+| --------------------------------------------------------- | ---------------------------------- |
 | <kbd>⌘</kbd> <kbd>K</kbd> or <kbd>Ctrl</kbd> <kbd>K</kbd> | Search pages, projects and actions |
-| <kbd>Shift</kbd> <kbd>←</kbd> or <kbd>→</kbd> | Snap the window to that side |
-| <kbd>Shift</kbd> <kbd>↑</kbd> | Maximise or restore |
-| <kbd>Shift</kbd> <kbd>↓</kbd> | Minimise |
+| <kbd>Shift</kbd> <kbd>←</kbd> or <kbd>→</kbd>             | Snap the window to that side       |
+| <kbd>Shift</kbd> <kbd>↑</kbd>                             | Maximise or restore                |
+| <kbd>Shift</kbd> <kbd>↓</kbd>                             | Minimise                           |
 
 ## How it works
 
 Under the desktop is an ordinary website. Each window is a Next.js [parallel route](https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes), so every page is server-rendered, has its own URL and works with the back button. Next.js keeps the windows behind the front one mounted, and [`desk.tsx`](./src/components/desk.tsx) tracks which are open, minimised or snapped.
 
-| Built with | For |
-| --- | --- |
-| [Next.js 16](https://nextjs.org) and [React 19](https://react.dev) | Pages and windows |
-| [Tailwind CSS 4](https://tailwindcss.com) and [Base UI](https://base-ui.com) | Styling and accessible menus |
-| [Prisma 7](https://www.prisma.io) and Postgres | Guest book |
-| [Clerk](https://clerk.com) | Guest book sign-in |
+| Built with                                                                     | For                                  |
+| ------------------------------------------------------------------------------ | ------------------------------------ |
+| [Next.js 16](https://nextjs.org) and [React 19](https://react.dev)             | Pages and windows                    |
+| [Tailwind CSS 4](https://tailwindcss.com) and [Base UI](https://base-ui.com)   | Styling and accessible menus         |
+| [Prisma 7](https://www.prisma.io) and Postgres                                 | Guest book                           |
+| [Clerk](https://clerk.com)                                                     | Guest book sign-in                   |
 | [Resend](https://resend.com) and [Vercel BotID](https://vercel.com/docs/botid) | Contact form and its spam protection |
-| GitHub and [WakaTime](https://wakatime.com) | Live coding stats |
+| GitHub and [WakaTime](https://wakatime.com)                                    | Live coding stats                    |
 
 ## Run it
 
@@ -84,13 +84,13 @@ pnpm dev
 
 Put these in `.env.local`:
 
-| Variable | Used by |
-| --- | --- |
-| `POSTGRES_PRISMA_URL` | Guest book |
-| `POSTGRES_URL_NON_POOLING` | Prisma migrations only |
-| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` | Guest book sign-in |
-| `GITHUB_PAT` | Coding stats and git history |
-| `RESEND_API_KEY` | Contact form |
+| Variable                                                | Used by                      |
+| ------------------------------------------------------- | ---------------------------- |
+| `POSTGRES_PRISMA_URL`                                   | Guest book                   |
+| `POSTGRES_URL_NON_POOLING`                              | Prisma migrations only       |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` | Guest book sign-in           |
+| `GITHUB_PAT`                                            | Coding stats and git history |
+| `RESEND_API_KEY`                                        | Contact form                 |
 
 The production Clerk keys only work on xcarter93.com. To sign in on localhost, use the keys of a Clerk development instance.
 
