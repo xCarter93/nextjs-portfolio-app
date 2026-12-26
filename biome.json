@@ -3,6 +3,9 @@
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "formatter": { "indentStyle": "space" },
   "css": { "parser": { "tailwindDirectives": true } },
-  "linter": { "domains": { "next": "recommended", "react": "recommended" } },
+  "linter": {
+    "rules": { "style": { "noDescendingSpecificity": "off" } },
+    "domains": { "next": "recommended", "react": "recommended" }
+  },
   "assist": { "actions": { "source": { "organizeImports": "on" } } }
 }

@@ -26,6 +26,10 @@ The production Clerk keys only work on xcarter93.com. To sign in on localhost, u
 - Copy, jobs and projects live in `src/content`.
 - Live data (GitHub, WakaTime, guest book) lives in `src/lib` and is cached for an hour.
 
+## How the desktop works
+
+Each window is a parallel route (`src/app/@about`, `@work`, ...), so every page is server-rendered with its own URL. `src/components/desk.tsx` tracks which windows are open and raises loaded ones without a server round trip. To add a window, create its slot, then add it to `src/components/apps.ts`, `src/app/layout.tsx` and `useLoadedPages`.
+
 ## Check
 
 ```sh

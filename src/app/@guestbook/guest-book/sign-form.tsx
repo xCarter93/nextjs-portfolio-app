@@ -8,19 +8,23 @@ export function SignForm() {
     status: "idle",
   });
   return (
-    <form action={action}>
-      <label htmlFor="message">Message</label>
+    <form action={action} className="sign-form">
+      <label htmlFor="entry">Your message</label>
       <input
-        id="message"
+        id="entry"
         name="message"
+        type="text"
         required
         minLength={3}
         maxLength={140}
+        autoComplete="off"
       />
-      <button type="submit" disabled={pending}>
-        {pending ? "Signing…" : "Sign"}
+      <button type="submit" className="button" disabled={pending}>
+        {pending ? "Signing…" : "Sign the book"}
       </button>
-      <p role="status">{state.message}</p>
+      <p role="status" data-status={state.status}>
+        {state.message}
+      </p>
     </form>
   );
 }
